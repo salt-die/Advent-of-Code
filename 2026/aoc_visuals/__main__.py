@@ -9,6 +9,7 @@ from .aoc_theme import AOC_THEME, AocButton
 BG_COLOR = Color.from_hex(AOC_THEME["primary_bg"])
 NOT_AVAILABLE = "Not available"
 PROBLEMS = [
+    "Dusty Shed",
     NOT_AVAILABLE,
     NOT_AVAILABLE,
     NOT_AVAILABLE,
