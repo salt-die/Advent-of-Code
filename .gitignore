@@ -5,3 +5,4 @@ __pycache__/
 2025/day_10_bifur.py
 TODO.md
 *.log
+.vscode/*
