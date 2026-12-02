@@ -9,6 +9,8 @@ def part_one():
 
 
 def part_two():
+    # Expected `6 * (len(WAYPOINTS) - 5) + 5 * 4`, but one waypoint seems to be mysteriously
+    # missing from WAYPOINTS 🤔 so we get `6 * (len(WAYPOINTS) - 4) + 5 * 3 + 4` instead.
     return 6 * (len(WAYPOINTS) - 4) + 19
 
 
