@@ -10,7 +10,7 @@ BG_COLOR = Color.from_hex(AOC_THEME["primary_bg"])
 NOT_AVAILABLE = "Not available"
 PROBLEMS = [
     "Dusty Shed",
-    NOT_AVAILABLE,
+    "Fulminating Farmland",
     NOT_AVAILABLE,
     NOT_AVAILABLE,
     NOT_AVAILABLE,
