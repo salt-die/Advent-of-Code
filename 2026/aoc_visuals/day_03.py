@@ -9,8 +9,8 @@ from batgrl.text_tools import canvas_as_text, new_cell
 
 from .aoc_theme import AocButton, AocText
 
-GREEN_FLASH = gradient(WHITE, GREEN, WHITE, n=75, easing="in_exp")
-RED_FLASH = gradient(WHITE, RED, WHITE, n=75, easing="in_exp")
+GREEN_FLASH = gradient(WHITE, GREEN, WHITE, n=50, easing="in_exp")
+RED_FLASH = gradient(WHITE, RED, WHITE, n=50, easing="in_exp")
 
 
 def is_square(y, x, size, trees):
@@ -61,12 +61,17 @@ async def flash_rotated_square(y, x, dy, dx, trees, cursors, reset_event):
 
 
 class InputGrid(AocText):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, start_event, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self._start_event = start_event
         self._cursor = Cursor(fg_color=WHITE, is_visible=False)
         self.add_gadget(self._cursor)
 
     def on_mouse(self, mouse_event):
+        if self._start_event.is_set():
+            self._cursor.is_visible = False
+            return
+
         self._cursor.is_visible = self.collides_point(mouse_event.pos)
         if not self._cursor.is_visible:
             return
@@ -111,6 +116,7 @@ class Visual(App):
         label.left = reset.right + 1
 
         grid = InputGrid(
+            start_event,
             pos=(1, 0),
             size_hint={"height_hint": 1.0, "width_hint": 1.0, "height_offset": -1},
             default_cell=new_cell(ord=ord(".")),
@@ -139,6 +145,9 @@ class Visual(App):
             if do_part_1:
                 for y, row in groupby(sorted_trees, key=itemgetter(0)):
                     for (_, ax), (_, bx) in combinations(row, 2):
+                        if y + bx - ax >= grid.height:
+                            break
+
                         square = is_square(y, ax, bx - ax, trees)
                         total += square
                         label.add_str(f"{total:>6}", pos=(0, 15))
@@ -152,6 +161,15 @@ class Visual(App):
             else:
                 for (ay, ax), (by, bx) in combinations(sorted_trees, 2):
                     if ax >= bx:
+                        continue
+                    dy = by - ay
+                    dx = bx - ax
+                    if not (0 <= ay + dx < grid.height and 0 <= ax - dy < grid.width):
+                        continue
+                    if not (
+                        0 <= ay + dx + dy < grid.height
+                        and 0 <= dx - dy + dx < grid.width
+                    ):
                         continue
                     square = is_rotated_square(ay, ax, by - ay, bx - ax, trees)
                     total += square
