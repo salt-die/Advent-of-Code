@@ -1,7 +1,6 @@
 import asyncio
 
 import numpy as np
-from aoc_lube.utils import pairwise, shiftmod
 from batgrl.app import App
 from batgrl.colors import BLUE, GREEN, RED, YELLOW, Color
 from batgrl.gadgets.cursor import Cursor
@@ -9,17 +8,12 @@ from batgrl.gadgets.grid_layout import GridLayout
 from batgrl.gadgets.text import Text
 from batgrl.gadgets.textbox import Textbox
 from batgrl.terminal.events import KeyEvent
-from batgrl.text_tools import Style
 
 from .aoc_theme import AocText
 
 ORANGE = Color.from_hex("#ffa500")
 VIOLET = Color.from_hex("#800080")
-
-
-def calc_distance(waypoints):
-    hops = [dict(zip("roygbv", range(6)))[i] for i in "r" + waypoints]
-    return sum(shiftmod(b - a, 6, 1) for a, b in pairwise(hops))
+WAYPOINT_VALUES = dict(zip("oygbvr", range(1, 7)))
 
 
 class FarmlandTextbox(Textbox):
@@ -108,21 +102,14 @@ class Visual(App):
             max_path_label.clear()
 
             max_path_label.add_str("Maximum Path Distance:")
-            non6 = "".join(c for c in "vbgyo" if c in path)
+            min_path = min(path, key=WAYPOINT_VALUES.__getitem__)
             max_path_label.add_str(
-                f"distance(vbgyo) + 6 * (len({path}) - len(vbgyo)) = "
-                f"{calc_distance(non6)} + 6 * ({len(path)} - {len(non6)}) = "
-                f"{calc_distance(non6) + 6 * (len(path) - len(non6))}",
+                f"6 * (len({path}) - 1) + min(path) = "
+                f"6 * ({len(path)} - 1) + {min_path} = "
+                f"{6 * (len(path) - 1)} + {WAYPOINT_VALUES[min_path]} = "
+                f"{6 * (len(path) - 1) + WAYPOINT_VALUES[min_path]}",
                 pos=(1, 0),
             )
-            for i, c in enumerate("vbgyo"):
-                if c not in path:
-                    max_path_label.canvas["fg_color"][1, i + 9] = RED
-                    max_path_label.canvas["style"][1, i + 9] = Style.STRIKETHROUGH
-                    max_path_label.canvas["fg_color"][1, i + 35 + len(path)] = RED
-                    max_path_label.canvas["style"][1, i + 35 + len(path)] = (
-                        Style.STRIKETHROUGH
-                    )
 
             for i, waypoint in enumerate(path):
                 await asyncio.sleep(0.3)
