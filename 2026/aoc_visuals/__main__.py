@@ -11,7 +11,7 @@ NOT_AVAILABLE = "Not available"
 PROBLEMS = [
     "Dusty Shed",
     "Fulminating Farmland",
-    NOT_AVAILABLE,
+    "Foggy Forest",
     NOT_AVAILABLE,
     NOT_AVAILABLE,
     NOT_AVAILABLE,
