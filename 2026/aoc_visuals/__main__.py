@@ -12,7 +12,7 @@ PROBLEMS = [
     "Dusty Shed",
     "Fulminating Farmland",
     "Foggy Forest",
-    NOT_AVAILABLE,
+    "Perilous Pier",
     NOT_AVAILABLE,
     NOT_AVAILABLE,
     NOT_AVAILABLE,
