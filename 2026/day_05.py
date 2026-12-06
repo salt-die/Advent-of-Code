@@ -1,7 +1,7 @@
 from itertools import product
 
 import aoc_lube
-from aoc_lube.utils import Search
+from aoc_lube.utils import search
 
 
 def parse_raw():
@@ -30,13 +30,13 @@ def part_one():
 
 
 def part_two():
-    search = Search[int](initial_items=[0], filter=lambda n: n >= 10_000)
-    while search:
-        old_value = search.pop()
-        for button in BUTTONS:
-            search.push(button(old_value))
-
-    return sum(search.seen)
+    return sum(
+        search(
+            start=[0],
+            neighbors=lambda n: (button(n) for button in BUTTONS),
+            filter=lambda n: n >= 10_000,
+        )
+    )
 
 
 aoc_lube.submit(year=2026, day=5, part=1, solution=part_two)
