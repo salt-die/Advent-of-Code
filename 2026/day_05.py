@@ -1,6 +1,7 @@
 from itertools import product
 
 import aoc_lube
+from aoc_lube.utils import Search
 
 
 def parse_raw():
@@ -25,25 +26,17 @@ BUTTONS = parse_raw()
 
 
 def part_one():
-    unique = set()
-    for a, b, c in product(BUTTONS, repeat=3):
-        unique.add(c(b(a(0))))
-    return sum(unique)
+    return sum({c(b(a(0))) for a, b, c in product(BUTTONS, repeat=3)})
 
 
 def part_two():
-    unique = {0}
-    stack = [0]
-
-    while stack:
-        old_value = stack.pop()
+    search = Search[int](initial_items=[0], filter=lambda n: n >= 10_000)
+    while search:
+        old_value = search.pop()
         for button in BUTTONS:
-            new_value = button(old_value)
-            if new_value < 10_000 and new_value not in unique:
-                stack.append(new_value)
-                unique.add(new_value)
+            search.push(button(old_value))
 
-    return sum(unique)
+    return sum(search.seen)
 
 
 aoc_lube.submit(year=2026, day=5, part=1, solution=part_two)
