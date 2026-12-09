@@ -17,8 +17,8 @@ class Password:
     def _ith(self, i: int) -> str:
         n = len(self.seed)
         while i >= n:
-            steps = int((-1 + (1 + 8 * (i - n)) ** 0.5) / 2) + 1
-            i = 2 * (steps - 1) + (steps * (steps - 1)) // 2 - (i - n)
+            steps = int((-1 + (1 + 8 * (i - n)) ** 0.5) / 2)
+            i = 2 * steps + (steps * (steps + 1)) // 2 - (i - n)
         return self.seed[i]
 
     def __getitem__(self, item: slice):
