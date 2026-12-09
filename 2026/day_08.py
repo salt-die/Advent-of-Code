@@ -1,3 +1,5 @@
+from dataclasses import dataclass
+
 import aoc_lube
 
 
@@ -10,9 +12,9 @@ SEED, START, LENGTH = parse_raw()
 N = 100_000_000_000_000
 
 
+@dataclass
 class Password:
-    def __init__(self, seed):
-        self.seed = seed
+    seed: str
 
     def _ith(self, i: int) -> str:
         n = len(self.seed)
