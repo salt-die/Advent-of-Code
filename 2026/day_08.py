@@ -18,7 +18,7 @@ class Password:
         n = len(self.seed)
         while i >= n:
             steps = int((-1 + (1 + 8 * (i - n)) ** 0.5) / 2)
-            i = (steps**2 + 5 * steps) // 2 - (i - n)
+            i = (steps**2 + 5 * steps) // 2 - i + n
         return self.seed[i]
 
     def __getitem__(self, item: slice):
