@@ -22,8 +22,7 @@ class Password:
         return self.seed[i]
 
     def __getitem__(self, item: slice):
-        start, stop = item.start, item.stop
-        return "".join(self._ith(i) for i in range(start, stop))
+        return "".join(self._ith(i) for i in range(item.start, item.stop))
 
 
 def part_one():
