@@ -48,12 +48,8 @@ class Visual(App):
         sv.view = maze_container
 
         def on_toggle(toggle_state):
-            if toggle_state == "on":
-                ascii_maze.is_visible = False
-                unicode_maze.is_visible = True
-            else:
-                ascii_maze.is_visible = True
-                unicode_maze.is_visible = False
+            ascii_maze.is_visible = toggle_state == "off"
+            unicode_maze.is_visible = toggle_state == "on"
 
         unicode_toggle = AocToggle("Unicode", on_toggle)
         self.add_gadgets(unicode_toggle, sv)
