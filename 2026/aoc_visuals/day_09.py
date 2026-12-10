@@ -1,5 +1,6 @@
 import asyncio
 from collections import deque
+from random import shuffle
 
 import aoc_lube
 from aoc_lube.utils import UnionFind
@@ -59,7 +60,9 @@ class Visual(App):
         for yx in GRID:
             merge(yx, components)
 
-        component_colors = dict(zip(components._components, rainbow_gradient(len(components))))
+        colors = rainbow_gradient(len(components))
+        shuffle(colors)
+        component_colors = dict(zip(components._components, colors))
         for yx, trace in GRID.items():
             y, x = int(yx.real), int(yx.imag)
             if trace != "#":
