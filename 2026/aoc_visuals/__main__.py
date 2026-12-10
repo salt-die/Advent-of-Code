@@ -28,7 +28,9 @@ class AocVisuals(App):
     async def on_start(self):
         for i in range(12):
             title = PROBLEMS[i]
-            button = AocButton(label=title, pos_hint={"x_hint": 0.5}, callback=None, pos=(i, 0))
+            button = AocButton(
+                label=title, pos_hint={"x_hint": 0.5}, callback=lambda: None, pos=(i, 0)
+            )
             if title == NOT_AVAILABLE:
                 button.button_state = "disallowed"
             else:
