@@ -56,9 +56,8 @@ class Visual(App):
 
         unsolved = deque(pos for pos, trace in GRID.items() if trace == ".")
         components = UnionFind(pos for pos in GRID if GRID[pos] != "#")
-        if components:
-            for yx in GRID:
-                merge(yx, components)
+        for yx in GRID:
+            merge(yx, components)
 
         component_colors = dict(zip(components._components, rainbow_gradient(len(components))))
         for yx, trace in GRID.items():
