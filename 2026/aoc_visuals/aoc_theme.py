@@ -1,7 +1,9 @@
+from typing import Callable
+
 from batgrl.colors import ColorTheme
 from batgrl.gadgets.behaviors.button_behavior import ButtonBehavior
 from batgrl.gadgets.behaviors.themable import Themable
-from batgrl.gadgets.behaviors.toggle_button_behavior import ToggleButtonBehavior
+from batgrl.gadgets.behaviors.toggle_button_behavior import ToggleButtonBehavior, ToggleState
 from batgrl.gadgets.text import Text
 from batgrl.text_tools import Style
 
@@ -41,7 +43,7 @@ AOC_THEME: ColorTheme = {
 
 
 class AocButton(Themable, ButtonBehavior, Text):
-    def __init__(self, label: str, callback, **kwargs):
+    def __init__(self, label: str, callback: Callable[[], None], **kwargs):
         super().__init__(**kwargs)
         self.default_fg_color = self.get_color("primary_fg")
         self.default_bg_color = self.get_color("primary_bg")
@@ -78,7 +80,7 @@ class AocButton(Themable, ButtonBehavior, Text):
 
 
 class AocToggle(Themable, ToggleButtonBehavior, Text):
-    def __init__(self, label, callback, **kwargs):
+    def __init__(self, label: str, callback: Callable[[ToggleState], None], **kwargs):
         super().__init__(**kwargs)
         self.default_fg_color = self.get_color("primary_fg")
         self.default_bg_color = self.get_color("primary_bg")
