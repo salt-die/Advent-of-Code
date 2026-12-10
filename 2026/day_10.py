@@ -6,13 +6,10 @@ import aoc_lube
 import networkx as nx
 from aoc_lube.utils import Vec2, extract_maze
 
-
-def parse_raw():
-    for raw in aoc_lube.fetch(year=2026, day=10).split("\n\n"):
-        yield extract_maze(raw)[1:]
-
-
-MAZES = [(maze, points["@"], points["S"]) for maze, points in parse_raw()]
+MAZES = [
+    (maze, points["@"], points["S"])
+    for _, maze, points in map(extract_maze, aoc_lube.fetch(year=2026, day=10).split("\n\n"))
+]
 
 
 def part_one():
