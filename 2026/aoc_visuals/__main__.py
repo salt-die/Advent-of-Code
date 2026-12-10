@@ -18,7 +18,7 @@ PROBLEMS = [
     NOT_AVAILABLE,
     NOT_AVAILABLE,
     "Peaceful Parlor",
-    NOT_AVAILABLE,
+    "Icy Expanse",
     NOT_AVAILABLE,
     NOT_AVAILABLE,
 ]
