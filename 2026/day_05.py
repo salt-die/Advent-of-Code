@@ -35,7 +35,7 @@ def part_two():
             start=[0],
             neighbors=lambda n: (button(n) for button in BUTTONS),
             filter=lambda n: n >= 10_000,
-        )
+        )[1]
     )
 
 
